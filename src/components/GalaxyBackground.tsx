@@ -9,6 +9,8 @@ export function GalaxyBackground() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const c = canvas;
+    const g = ctx;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let w = 0, h = 0;
@@ -18,11 +20,11 @@ export function GalaxyBackground() {
     let stars: Star[] = [];
 
     function resize() {
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      w = c.clientWidth;
+      h = c.clientHeight;
+      c.width = w * dpr;
+      c.height = h * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.min(280, Math.floor((w * h) / (window.innerWidth < 640 ? 9000 : 5000)));
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * w,
@@ -38,27 +40,26 @@ export function GalaxyBackground() {
     let t = 0;
     function frame() {
       t += 0.008;
-      ctx.clearRect(0, 0, w, h);
+      g.clearRect(0, 0, w, h);
       for (const s of stars) {
         s.y += s.z * 0.18;
         if (s.y > h) s.y = 0;
         const alpha = 0.5 + Math.sin(t * 2 + s.tw) * 0.4;
-        ctx.beginPath();
-        ctx.fillStyle = `rgba(${200 + s.z * 55}, ${220 + s.z * 35}, 255, ${alpha * s.z})`;
-        ctx.arc(s.x, s.y, s.r * s.z, 0, Math.PI * 2);
-        ctx.fill();
+        g.beginPath();
+        g.fillStyle = `rgba(${200 + s.z * 55}, ${220 + s.z * 35}, 255, ${alpha * s.z})`;
+        g.arc(s.x, s.y, s.r * s.z, 0, Math.PI * 2);
+        g.fill();
       }
       raf = requestAnimationFrame(frame);
     }
     if (!reduce) frame();
     else {
-      // single static frame
-      ctx.clearRect(0, 0, w, h);
+      g.clearRect(0, 0, w, h);
       for (const s of stars) {
-        ctx.fillStyle = `rgba(220,230,255,${s.z * 0.8})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * s.z, 0, Math.PI * 2);
-        ctx.fill();
+        g.fillStyle = `rgba(220,230,255,${s.z * 0.8})`;
+        g.beginPath();
+        g.arc(s.x, s.y, s.r * s.z, 0, Math.PI * 2);
+        g.fill();
       }
     }
 
