@@ -84,6 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Real-time seismic monitoring powered by global geological networks." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "Winds Earthquake Intelligence" },
+      { name: "twitter:description", content: "Real-time seismic monitoring powered by global geological networks." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/92e93abb-8f29-420f-86d4-7cbc83d5269c/id-preview-b9a14592--60a6db60-0f8d-448e-bb82-7ad2c9c89641.lovable.app-1781541091547.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/92e93abb-8f29-420f-86d4-7cbc83d5269c/id-preview-b9a14592--60a6db60-0f8d-448e-bb82-7ad2c9c89641.lovable.app-1781541091547.png" },
     ],
     links: [
       {
