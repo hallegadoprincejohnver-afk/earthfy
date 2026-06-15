@@ -14,7 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      visits: {
+        Row: {
+          country: string | null
+          created_at: string
+          id: string
+          session_id: string
+        }
+        Insert: {
+          country?: string | null
+          created_at?: string
+          id?: string
+          session_id: string
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          id?: string
+          session_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
