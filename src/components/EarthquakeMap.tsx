@@ -21,7 +21,7 @@ export function EarthquakeMap({ user, quakes, selectedId, onSelect, showHeatmap 
   const userMarkerRef = useRef<google.maps.Marker | null>(null);
   const markersRef = useRef<Map<string, google.maps.Marker>>(new Map());
   const circlesRef = useRef<google.maps.Circle[]>([]);
-  const clustererRef = useRef<MarkerClusterer | null>(null);
+  const clustererRef = useRef<MarkerClustererInstance | null>(null);
   const heatmapRef = useRef<any>(null);
   const infoRef = useRef<google.maps.InfoWindow | null>(null);
   const [ready, setReady] = useState(false);
