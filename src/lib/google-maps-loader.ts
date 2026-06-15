@@ -1,9 +1,11 @@
-let loadingPromise: Promise<typeof google> | null = null;
+/// <reference types="google.maps" />
+
+let loadingPromise: Promise<typeof globalThis.google> | null = null;
 
 const TRACKING_ID = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_TRACKING_ID as string | undefined;
 const BROWSER_KEY = import.meta.env.VITE_LOVABLE_CONNECTOR_GOOGLE_MAPS_BROWSER_KEY as string | undefined;
 
-export function loadGoogleMaps(): Promise<typeof google> {
+export function loadGoogleMaps(): Promise<typeof globalThis.google> {
   if (typeof window === "undefined") return Promise.reject(new Error("ssr"));
   if ((window as any).google?.maps) return Promise.resolve((window as any).google);
   if (loadingPromise) return loadingPromise;
