@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import pkg from "@googlemaps/markerclusterer";
-const { MarkerClusterer } = pkg;
-type MarkerClusterer = InstanceType<typeof pkg.MarkerClusterer>;
+import * as MarkerClustererPkg from "@googlemaps/markerclusterer";
+const MarkerClusterer =
+  (MarkerClustererPkg as any).MarkerClusterer ??
+  (MarkerClustererPkg as any).default?.MarkerClusterer;
+type MarkerClustererInstance = InstanceType<typeof MarkerClusterer>;
 import { DARK_MAP_STYLE, loadGoogleMaps } from "../lib/google-maps-loader";
 import { severityMeta, severityOf, type Quake } from "../lib/usgs";
 
