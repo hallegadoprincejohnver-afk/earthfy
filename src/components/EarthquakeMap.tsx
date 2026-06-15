@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import pkg from "@googlemaps/markerclusterer";
-const { MarkerClusterer } = pkg;
-type MarkerClusterer = InstanceType<typeof pkg.MarkerClusterer>;
+import * as MarkerClustererPkg from "@googlemaps/markerclusterer";
+const MarkerClusterer =
+  (MarkerClustererPkg as any).MarkerClusterer ??
+  (MarkerClustererPkg as any).default?.MarkerClusterer;
+type MarkerClustererInstance = InstanceType<typeof MarkerClusterer>;
 import { DARK_MAP_STYLE, loadGoogleMaps } from "../lib/google-maps-loader";
 import { severityMeta, severityOf, type Quake } from "../lib/usgs";
 
@@ -19,7 +21,7 @@ export function EarthquakeMap({ user, quakes, selectedId, onSelect, showHeatmap 
   const userMarkerRef = useRef<google.maps.Marker | null>(null);
   const markersRef = useRef<Map<string, google.maps.Marker>>(new Map());
   const circlesRef = useRef<google.maps.Circle[]>([]);
-  const clustererRef = useRef<MarkerClusterer | null>(null);
+  const clustererRef = useRef<MarkerClustererInstance | null>(null);
   const heatmapRef = useRef<any>(null);
   const infoRef = useRef<google.maps.InfoWindow | null>(null);
   const [ready, setReady] = useState(false);
