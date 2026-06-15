@@ -5,8 +5,6 @@ import { Globe2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { GalaxyBackground } from "../components/GalaxyBackground";
 import { DetectButton } from "../components/DetectButton";
-import { AlertButton } from "../components/AlertCenter";
-import { VisitorCounter, VisitorStatsCard } from "../components/VisitorCounter";
 import windsLogo from "../assets/winds-logo.png.asset.json";
 import {
   DashboardPreview,
@@ -63,7 +61,6 @@ function Landing() {
             <a href="#features" className="hover:text-foreground">Features</a>
             <a href="#why" className="hover:text-foreground">Why</a>
           </nav>
-          <VisitorCounter compact />
         </div>
       </header>
 
@@ -134,7 +131,6 @@ function Landing() {
               className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center"
             >
               <DetectButton />
-              <AlertButton />
               <Link
                 to="/dashboard"
                 search={{ lat: 35.6762, lng: 139.6503, radius: 500 }}
@@ -183,9 +179,6 @@ function Landing() {
         </section>
 
         <div id="dashboard"><DashboardPreview /></div>
-        <section className="mx-auto w-full max-w-5xl px-6 pb-4 pt-2">
-          <VisitorStatsCard />
-        </section>
         <div id="globe"><GlobeSection /></div>
         <div id="features"><FeaturesSection /></div>
         <DataVizSection />
