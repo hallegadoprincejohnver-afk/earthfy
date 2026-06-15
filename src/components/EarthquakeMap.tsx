@@ -18,7 +18,7 @@ export function EarthquakeMap({ user, quakes, selectedId, onSelect, showHeatmap 
   const markersRef = useRef<Map<string, google.maps.Marker>>(new Map());
   const circlesRef = useRef<google.maps.Circle[]>([]);
   const clustererRef = useRef<MarkerClusterer | null>(null);
-  const heatmapRef = useRef<google.maps.visualization.HeatmapLayer | null>(null);
+  const heatmapRef = useRef<any>(null);
   const infoRef = useRef<google.maps.InfoWindow | null>(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -147,9 +147,9 @@ export function EarthquakeMap({ user, quakes, selectedId, onSelect, showHeatmap 
   // heatmap
   useEffect(() => {
     if (!ready || !mapRef.current) return;
-    const g = window.google;
-    heatmapRef.current?.setMap(null);
-    if (!showHeatmap) return;
+    const g = window.google as any;
+    if (heatmapRef.current) heatmapRef.current.setMap(null);
+    if (!showHeatmap || !g.maps.visualization) return;
     heatmapRef.current = new g.maps.visualization.HeatmapLayer({
       data: quakes.map((q) => ({
         location: new g.maps.LatLng(q.lat, q.lng),
