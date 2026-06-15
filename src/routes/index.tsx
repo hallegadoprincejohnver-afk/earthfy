@@ -5,6 +5,9 @@ import { Globe2 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { GalaxyBackground } from "../components/GalaxyBackground";
 import { DetectButton } from "../components/DetectButton";
+import { AlertButton } from "../components/AlertCenter";
+import { VisitorCounter, VisitorStatsCard } from "../components/VisitorCounter";
+import windsLogo from "../assets/winds-logo.png.asset.json";
 import {
   DashboardPreview,
   DataSourceSection,
@@ -46,19 +49,22 @@ function Landing() {
     <div className="relative min-h-screen overflow-x-hidden">
       <GalaxyBackground />
       <header className="fixed inset-x-0 top-0 z-40 mx-auto flex max-w-6xl items-center justify-between px-6 py-5 backdrop-blur-md">
-        <div className="flex items-center gap-2.5">
-          <div
-            className="h-8 w-8 rounded-lg"
-            style={{ background: "var(--gradient-aurora)", boxShadow: "var(--glow-primary)" }}
+        <a href="#top" className="flex items-center gap-2.5">
+          <img
+            src={windsLogo.url}
+            alt="Winds Earthquake Intelligence"
+            className="h-9 w-auto drop-shadow-[0_0_20px_rgba(56,189,248,0.55)]"
           />
-          <span className="font-display text-base font-bold tracking-tight">Winds</span>
+        </a>
+        <div className="flex items-center gap-4">
+          <nav className="hidden gap-7 text-sm text-muted-foreground sm:flex">
+            <a href="#dashboard" className="hover:text-foreground">Dashboard</a>
+            <a href="#globe" className="hover:text-foreground">Globe</a>
+            <a href="#features" className="hover:text-foreground">Features</a>
+            <a href="#why" className="hover:text-foreground">Why</a>
+          </nav>
+          <VisitorCounter compact />
         </div>
-        <nav className="hidden gap-7 text-sm text-muted-foreground sm:flex">
-          <a href="#dashboard" className="hover:text-foreground">Dashboard</a>
-          <a href="#globe" className="hover:text-foreground">Globe</a>
-          <a href="#features" className="hover:text-foreground">Features</a>
-          <a href="#why" className="hover:text-foreground">Why</a>
-        </nav>
       </header>
 
       <main className="relative">
@@ -125,9 +131,10 @@ function Landing() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.4 }}
-              className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
+              className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:flex-wrap sm:justify-center"
             >
               <DetectButton />
+              <AlertButton />
               <Link
                 to="/dashboard"
                 search={{ lat: 35.6762, lng: 139.6503, radius: 500 }}
@@ -176,6 +183,9 @@ function Landing() {
         </section>
 
         <div id="dashboard"><DashboardPreview /></div>
+        <section className="mx-auto w-full max-w-5xl px-6 pb-4 pt-2">
+          <VisitorStatsCard />
+        </section>
         <div id="globe"><GlobeSection /></div>
         <div id="features"><FeaturesSection /></div>
         <DataVizSection />
